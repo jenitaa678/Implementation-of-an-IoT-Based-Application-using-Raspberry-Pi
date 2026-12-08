@@ -25,14 +25,19 @@ To implement an IoT-based environmental monitoring application using Raspberry P
 
 # Circuit Diagram
 
----
+<img width="727" height="602" alt="image" src="https://github.com/user-attachments/assets/d676463b-5dbe-4c2d-aaf6-996cb2120e36" />
 
-**To upload Wokwi circuit diagram**
 
----
+
+
 
 # Circuit Connections
 
+| Component | Raspberry Pi Pico W |
+|-----------|----------------------|
+| DHT22 VCC | 3.3V |
+| DHT22 DATA | GPIO 21 |
+| DHT22 GND | GND |
 
 
 # IoT Application
@@ -134,10 +139,31 @@ The LED is used as a local status indicator. It turns ON when the measured tempe
 ---
 
 # Program
+```
+from machine import Pin
+import dht
+import time
 
+time.sleep(0.1)
+
+sensor = dht.DHT22(Pin(21))
+
+while True:
+    sensor.measure()
+    temperature = sensor.temperature()
+    humidity = sensor.humidity()
+
+    print(f"Temperature = {temperature}")
+    print(f"Humidity = {humidity}")
+    print("----------------------------")
+
+    time.sleep(3)
+```
 
 # Observation
 
+
+<img width="817" height="457" alt="image" src="https://github.com/user-attachments/assets/f9ed48ba-e812-4280-bfc8-28ccb6fc1bf9" />
 
 
 # Result
